@@ -23,7 +23,7 @@ const products = [
     name: "Ragout Ayam Mini",
     pcs: "10 PCS",
     description:
-      "Ukuran mini dengan isian ragout ayam, sayuran, dan full susu. Lembut, gurih, dan creamy dalam setiap gigitan.",
+      "Komposisi rasa yang sama dengan ragout ayam, hanya ukuran lebih kecil. Lembut, gurih, dan creamy dalam setiap gigitan.",
     frozen: 37000,
     fried: 42000,
     images: {
@@ -36,7 +36,7 @@ const products = [
     name: "Smoked Beef Mayo",
     pcs: "6 PCS",
     description:
-      "Perpaduan smoked beef dan mayonnaise yang creamy dan gurih, menghadirkan cita rasa lezat di setiap gigitan.",
+      "Risoles dengan isian telur rebus, smoked beef dan mayonnaise yang creamy dan gurih, menghadirkan cita rasa lezat di setiap gigitan.",
     frozen: 34000,
     fried: 39000,
     images: {
@@ -49,7 +49,7 @@ const products = [
     name: "Ayam Suwir Pedas",
     pcs: "5 PCS",
     description:
-      "Isian ayam suwir dengan racikan bumbu pilihan. Perpaduan rasa gurih dan pedas yang menggugah selera.",
+      "Risoles dengan Isian ayam suwir pedas dengan racikan bumbu pilihan. Perpaduan rasa gurih dan pedas yang menggugah selera.",
     frozen: 30000,
     fried: 35000,
     images: {
@@ -62,7 +62,7 @@ const products = [
     name: "Double Cheese Choco",
     pcs: "5 PCS",
     description:
-      "Perpaduan keju dan cokelat dalam satu gigitan. Sensasi rasa manis dan creamy untuk pencinta camilan manis.",
+      "Risoles varian manis dengan isian keju mozarella, cheddar, dan choco crunchy dalam satu gigitan. Sensasi rasa manis dan creamy untuk pencinta camilan manis.",
     frozen: 42000,
     fried: null,
     images: {
@@ -87,7 +87,7 @@ const products = [
     name: "Sosis Solo",
     pcs: "10 PCS",
     description:
-      "Kulit lembut dengan isian ayam berbumbu yang gurih dan kaya rasa. Camilan klasik yang cocok untuk segala suasana.",
+      "Sosis solo dengan isian ayam berbumbu yang gurih dan kaya rasa. Camilan klasik yang cocok untuk segala suasana.",
     frozen: 37000,
     fried: 45000,
     images: {
