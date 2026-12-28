@@ -1,8 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 
 const SUPABASE_URL = "https://aewlcswxborqvtmvfmom.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Q_ig7rTNy6WbUV5PYTcfUQ_KNkmvq-P";
+
+const LOGO_RISOLUSI =
+  "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_9550.png";
+const LOGO_HALAL =
+  "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_1675.png";
+const LOGO_CINTA_INDONESIA =
+  "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_1676.png";
 
 const products = [
   {
@@ -103,6 +110,466 @@ const rupiah = (number) =>
     currency: "IDR",
     maximumFractionDigits: 0
   }).format(number);
+
+/* =========================
+   DASHBOARD ADMIN
+========================= */
+
+function AdminPage() {
+  const [session, setSession] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("risolusi_admin_session") || "null"
+      );
+    } catch {
+      return null;
+    }
+  });
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [orders, setOrders] = useState([]);
+  const [filter, setFilter] = useState("Semua");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const statuses = [
+    "Baru",
+    "Diproses",
+    "Siap Dikirim",
+    "Selesai",
+    "Dibatalkan"
+  ];
+
+  async function login(event) {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/auth/v1/token?grant_type=password`,
+        {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: email.trim(),
+            password
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.msg || data.message || "Login gagal. Periksa email dan password."
+        );
+      }
+
+      localStorage.setItem(
+        "risolusi_admin_session",
+        JSON.stringify(data)
+      );
+
+      setSession(data);
+      setPassword("");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function loadOrders() {
+    if (!session?.access_token) return;
+
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc`,
+        {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${session.access_token}`
+          }
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || data.hint || "Gagal mengambil pesanan."
+        );
+      }
+
+      setOrders(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!session?.access_token) return;
+
+    loadOrders();
+
+    const timer = setInterval(loadOrders, 30000);
+    return () => clearInterval(timer);
+  }, [session?.access_token]);
+
+  async function updateStatus(id, status) {
+    setError("");
+
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/orders?id=eq.${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${session.access_token}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify({ status })
+        }
+      );
+
+      const result = await response.text();
+
+      if (!response.ok) {
+        throw new Error(result || "Gagal mengubah status.");
+      }
+
+      setOrders((old) =>
+        old.map((order) =>
+          order.id === id ? { ...order, status } : order
+        )
+      );
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem("risolusi_admin_session");
+    setSession(null);
+    setOrders([]);
+  }
+
+  function whatsapp(phone) {
+    let number = String(phone || "").replace(/\D/g, "");
+
+    if (number.startsWith("0")) {
+      number = "62" + number.slice(1);
+    } else if (!number.startsWith("62")) {
+      number = "62" + number;
+    }
+
+    return `https://wa.me/${number}`;
+  }
+
+  const visibleOrders =
+    filter === "Semua"
+      ? orders
+      : orders.filter((order) => (order.status || "Baru") === filter);
+
+  const revenue = orders
+    .filter((order) => order.status !== "Dibatalkan")
+    .reduce(
+      (sum, order) => sum + Number(order.total_amount || 0),
+      0
+    );
+
+  const newOrders = orders.filter(
+    (order) => !order.status || order.status === "Baru"
+  ).length;
+
+  return (
+    <div className="admin-page">
+      <style>{`
+        .admin-page {
+          min-height: 100vh;
+          background: #fffaf3;
+          color: #39291f;
+          font-family: Arial, sans-serif;
+          padding-bottom: 35px;
+        }
+        .admin-header {
+          background: white;
+          padding: 16px 5%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          box-shadow: 0 2px 12px #0000000d;
+        }
+        .admin-header strong {
+          color: #ed7624;
+          font-size: 21px;
+        }
+        .admin-content {
+          max-width: 1000px;
+          margin: auto;
+          padding: 25px 4%;
+        }
+        .admin-login {
+          background: white;
+          padding: 25px;
+          border-radius: 15px;
+          max-width: 390px;
+          margin: 55px auto;
+          border: 1px solid #eee;
+        }
+        .admin-login input,
+        .admin-filter,
+        .admin-status {
+          display: block;
+          width: 100%;
+          padding: 12px;
+          margin: 8px 0 16px;
+          border: 1px solid #e6d9cd;
+          border-radius: 8px;
+          background: white;
+        }
+        .admin-button {
+          background: #ed7624;
+          color: white;
+          border: 0;
+          padding: 12px 17px;
+          border-radius: 8px;
+          font-weight: bold;
+          cursor: pointer;
+        }
+        .admin-stats {
+          display: grid;
+          grid-template-columns: repeat(3,minmax(0,1fr));
+          gap: 10px;
+          margin: 20px 0;
+        }
+        .admin-stat {
+          background: white;
+          border: 1px solid #eee;
+          border-radius: 10px;
+          padding: 13px;
+          overflow-wrap: anywhere;
+        }
+        .admin-order {
+          background: white;
+          border: 1px solid #eee;
+          border-radius: 13px;
+          padding: 17px;
+          margin-bottom: 15px;
+          overflow-wrap: anywhere;
+        }
+        .admin-order h3 {
+          color: #ed7624;
+          margin-bottom: 7px;
+        }
+        .admin-items {
+          background: #fffaf3;
+          padding: 12px;
+          border-radius: 8px;
+          line-height: 1.8;
+        }
+        .admin-wa {
+          display: inline-block;
+          background: #168b51;
+          color: white;
+          text-decoration: none;
+          padding: 11px 15px;
+          border-radius: 8px;
+          margin-top: 12px;
+          font-size: 13px;
+        }
+        @media(max-width:600px) {
+          .admin-stats { grid-template-columns: 1fr; }
+        }
+      `}</style>
+
+      <header className="admin-header">
+        <strong>RISOLUSI ADMIN</strong>
+        {session && (
+          <button className="admin-button" onClick={logout}>
+            Keluar
+          </button>
+        )}
+      </header>
+
+      {!session?.access_token ? (
+        <form className="admin-login" onSubmit={login}>
+          <h2 style={{ color: "#ed7624" }}>Login Admin</h2>
+          <p>Masuk untuk mengelola pesanan Risolusi.</p>
+
+          <label>Email</label>
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="Email admin"
+          />
+
+          <label>Password</label>
+          <input
+            type="password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Password"
+          />
+
+          {error && <p style={{ color: "red" }}>{error}</p>}
+
+          <button
+            className="admin-button"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Memeriksa..." : "LOGIN ADMIN"}
+          </button>
+        </form>
+      ) : (
+        <main className="admin-content">
+          <h2>Dashboard Pesanan</h2>
+          <p style={{ color: "#89796e", fontSize: 13 }}>
+            {session.user?.email}
+            <br />
+            Pembaruan pesanan otomatis setiap 30 detik.
+          </p>
+
+          <div className="admin-stats">
+            <div className="admin-stat">
+              <small>Total Pesanan</small>
+              <h2>{orders.length}</h2>
+            </div>
+
+            <div className="admin-stat">
+              <small>Pesanan Baru</small>
+              <h2>{newOrders}</h2>
+            </div>
+
+            <div className="admin-stat">
+              <small>Total Nilai Pesanan</small>
+              <h2 style={{ fontSize: 16 }}>{rupiah(revenue)}</h2>
+            </div>
+          </div>
+
+          {error && (
+            <p style={{ color: "red", overflowWrap: "anywhere" }}>
+              {error}
+            </p>
+          )}
+
+          <div style={{
+            display: "flex",
+            gap: 10,
+            flexWrap: "wrap",
+            margin: "20px 0"
+          }}>
+            <select
+              className="admin-filter"
+              value={filter}
+              onChange={(event) => setFilter(event.target.value)}
+              style={{ width: "auto", minWidth: 170 }}
+            >
+              <option value="Semua">Semua Pesanan</option>
+              {statuses.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+
+            <button
+              className="admin-button"
+              onClick={loadOrders}
+              disabled={loading}
+            >
+              {loading ? "Memuat..." : "Refresh"}
+            </button>
+          </div>
+
+          {loading && orders.length === 0 ? (
+            <p>Memuat pesanan...</p>
+          ) : visibleOrders.length === 0 ? (
+            <p>Belum ada pesanan.</p>
+          ) : (
+            visibleOrders.map((order) => (
+              <article className="admin-order" key={order.id}>
+                <h3>
+                  Pesanan #{order.order_number || order.id.slice(0, 8)}
+                </h3>
+
+                <small style={{ color: "#89796e" }}>
+                  {new Date(order.created_at).toLocaleString("id-ID")}
+                </small>
+
+                <p>
+                  <strong>Nama:</strong> {order.customer_name}<br />
+                  <strong>WhatsApp:</strong> {order.customer_phone}<br />
+                  <strong>Alamat:</strong> {order.customer_address}<br />
+                  <strong>Pengiriman:</strong> {order.delivery_method}<br />
+                  <strong>Catatan:</strong> {order.notes || "-"}
+                </p>
+
+                <div className="admin-items">
+                  <strong>Detail Pesanan</strong>
+                  {Array.isArray(order.items) && order.items.map((item, index) => (
+                    <div key={item.key || index}>
+                      {item.name} - {item.variant}<br />
+                      {item.quantity} box × {rupiah(item.price)}
+                    </div>
+                  ))}
+                </div>
+
+                <h3 style={{ color: "#df681e" }}>
+                  Total: {rupiah(order.total_amount)}
+                </h3>
+
+                <label>Status Pesanan</label>
+                <select
+                  className="admin-status"
+                  value={order.status || "Baru"}
+                  onChange={(event) =>
+                    updateStatus(order.id, event.target.value)
+                  }
+                >
+                  {statuses.map((status) => (
+                    <option key={status} value={status}>
+                      {status}
+                    </option>
+                  ))}
+                </select>
+
+                <a
+                  className="admin-wa"
+                  href={whatsapp(order.customer_phone)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Hubungi via WhatsApp
+                </a>
+              </article>
+            ))
+          )}
+        </main>
+      )}
+    </div>
+  );
+}
+
+/* =========================
+   TOKO RISOLUSI
+========================= */
 
 export default function App() {
   const [cart, setCart] = useState([]);
@@ -248,7 +715,6 @@ export default function App() {
       alert(
         `Terima kasih ya kak, Pesanan Risolusi berhasil disimpan.\n\nTotal: ${rupiah(total)}\n\nSilakan tunggu konfirmasi dari admin Risolusi 🧡.`
       );
-
     } catch (error) {
       alert(
         `Mohon maaf ya kak, Pesanan belum berhasil disimpan, kakak bisa refresh halaman ini.\n\nDetail: ${error.message}`
@@ -256,6 +722,11 @@ export default function App() {
     } finally {
       setLoading(false);
     }
+  }
+
+  // Alamat khusus dashboard admin
+  if (window.location.pathname.startsWith("/admin")) {
+    return <AdminPage />;
   }
 
   return (
@@ -282,7 +753,7 @@ export default function App() {
         .brand {
           display: flex;
           align-items: center;
-          gap: 9px;
+          gap: 11px;
           color: #ed7624;
           font-size: 25px;
           font-weight: 900;
@@ -290,8 +761,8 @@ export default function App() {
         }
 
         .brand img {
-          width: 48px;
-          height: 48px;
+          width: 60px;
+          height: 60px;
           object-fit: contain;
           flex-shrink: 0;
         }
@@ -309,7 +780,7 @@ export default function App() {
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 5px;
+          gap: 8px;
         }
 
         .cart-button {
@@ -321,10 +792,18 @@ export default function App() {
           font-weight: bold;
         }
 
-        .halal-logo {
-          width: 34px;
-          height: 25px;
+        .certification-logos {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+        }
+
+        .certification-logos img {
+          width: 43px;
+          height: 34px;
           object-fit: contain;
+          display: block;
         }
 
         .hero { background: linear-gradient(120deg,#f47b26,#d95c19); color: white; padding: 52px 7%; }
@@ -380,8 +859,8 @@ export default function App() {
           }
 
           .brand img {
-            width: 42px;
-            height: 42px;
+            width: 52px;
+            height: 52px;
           }
 
           .cart-button {
@@ -389,19 +868,20 @@ export default function App() {
             font-size: 11px;
           }
 
-          .halal-logo {
-            width: 31px;
-            height: 23px;
+          .certification-logos {
+            gap: 7px;
+          }
+
+          .certification-logos img {
+            width: 38px;
+            height: 31px;
           }
         }
       `}</style>
 
       <header className="topbar">
         <div className="brand">
-          <img
-            src="https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_9550.png"
-            alt="Logo Risolusi"
-          />
+          <img src={LOGO_RISOLUSI} alt="Logo Risolusi" />
 
           <div>
             RISOLUSI
@@ -417,11 +897,13 @@ export default function App() {
             🛒 Keranjang ({totalItems})
           </button>
 
-          <img
-            className="halal-logo"
-            src="https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_1675.png"
-            alt="Logo Halal Indonesia"
-          />
+          <div className="certification-logos">
+            <img src={LOGO_HALAL} alt="Logo Halal Indonesia" />
+            <img
+              src={LOGO_CINTA_INDONESIA}
+              alt="Aku Cinta Produk Indonesia"
+            />
+          </div>
         </div>
       </header>
 
@@ -514,7 +996,7 @@ export default function App() {
 
       {showCart && (
         <div className="overlay" onClick={() => setShowCart(false)}>
-          <div className="drawer" onClick={(e) => e.stopPropagation()}>
+          <div className="drawer" onClick={(event) => event.stopPropagation()}>
             <div className="drawer-head">
               <h2>Keranjang Belanja</h2>
               <button className="close" onClick={() => setShowCart(false)}>
@@ -577,8 +1059,8 @@ export default function App() {
                     <input
                       required
                       value={customer.name}
-                      onChange={(e) =>
-                        setCustomer({ ...customer, name: e.target.value })
+                      onChange={(event) =>
+                        setCustomer({ ...customer, name: event.target.value })
                       }
                       placeholder="Nama penerima"
                     />
@@ -590,8 +1072,8 @@ export default function App() {
                       required
                       type="tel"
                       value={customer.phone}
-                      onChange={(e) =>
-                        setCustomer({ ...customer, phone: e.target.value })
+                      onChange={(event) =>
+                        setCustomer({ ...customer, phone: event.target.value })
                       }
                       placeholder="08xxxxxxxxxx"
                     />
@@ -602,8 +1084,8 @@ export default function App() {
                     <textarea
                       required
                       value={customer.address}
-                      onChange={(e) =>
-                        setCustomer({ ...customer, address: e.target.value })
+                      onChange={(event) =>
+                        setCustomer({ ...customer, address: event.target.value })
                       }
                       placeholder="Alamat pengiriman lengkap"
                     />
@@ -613,10 +1095,10 @@ export default function App() {
                     <label>Metode Pengiriman</label>
                     <select
                       value={customer.delivery}
-                      onChange={(e) =>
+                      onChange={(event) =>
                         setCustomer({
                           ...customer,
-                          delivery: e.target.value
+                          delivery: event.target.value
                         })
                       }
                     >
@@ -633,8 +1115,8 @@ export default function App() {
                     <label>Catatan pesanan (opsional)</label>
                     <textarea
                       value={customer.notes}
-                      onChange={(e) =>
-                        setCustomer({ ...customer, notes: e.target.value })
+                      onChange={(event) =>
+                        setCustomer({ ...customer, notes: event.target.value })
                       }
                       placeholder="Catatan tambahan..."
                     />
