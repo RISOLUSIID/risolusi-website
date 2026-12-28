@@ -9,6 +9,8 @@ const products = [
     id: "RA",
     name: "Ragout Ayam",
     pcs: "6 PCS",
+    description:
+      "Risoles dengan isian ayam, sayuran, dan full susu. Perpaduan rasa manis, gurih, dan creamy.",
     frozen: 29000,
     fried: 34000,
     images: {
@@ -20,6 +22,8 @@ const products = [
     id: "RM",
     name: "Ragout Ayam Mini",
     pcs: "10 PCS",
+    description:
+      "Ukuran mini dengan isian ragout ayam, sayuran, dan full susu. Lembut, gurih, dan creamy dalam setiap gigitan.",
     frozen: 37000,
     fried: 42000,
     images: {
@@ -31,6 +35,8 @@ const products = [
     id: "SB",
     name: "Smoked Beef Mayo",
     pcs: "6 PCS",
+    description:
+      "Perpaduan smoked beef dan mayonnaise yang creamy dan gurih, menghadirkan cita rasa lezat di setiap gigitan.",
     frozen: 34000,
     fried: 39000,
     images: {
@@ -42,6 +48,8 @@ const products = [
     id: "AS",
     name: "Ayam Suwir Pedas",
     pcs: "5 PCS",
+    description:
+      "Isian ayam suwir dengan racikan bumbu pilihan. Perpaduan rasa gurih dan pedas yang menggugah selera.",
     frozen: 30000,
     fried: 35000,
     images: {
@@ -53,6 +61,8 @@ const products = [
     id: "DC",
     name: "Double Cheese Choco",
     pcs: "5 PCS",
+    description:
+      "Perpaduan keju dan cokelat dalam satu gigitan. Sensasi rasa manis dan creamy untuk pencinta camilan manis.",
     frozen: 42000,
     fried: null,
     images: {
@@ -63,7 +73,8 @@ const products = [
     id: "MX",
     name: "Mixed Ragout Mayo",
     pcs: "6 PCS",
-    description: "3 pcs Smoked Beef Mayo dan 3 pcs Ragout Ayam",
+    description:
+      "Kombinasi dua varian favorit dalam satu box: 3 pcs Smoked Beef Mayo dan 3 pcs Ragout Ayam.",
     frozen: 32000,
     fried: 37000,
     images: {
@@ -75,6 +86,8 @@ const products = [
     id: "SS",
     name: "Sosis Solo",
     pcs: "10 PCS",
+    description:
+      "Kulit lembut dengan isian ayam berbumbu yang gurih dan kaya rasa. Camilan klasik yang cocok untuk segala suasana.",
     frozen: 37000,
     fried: 45000,
     images: {
@@ -233,12 +246,12 @@ export default function App() {
       setShowCart(false);
 
       alert(
-        `Terima kasih! Pesanan Risolusi berhasil disimpan.\n\nTotal: ${rupiah(total)}\n\nSilakan tunggu konfirmasi dari admin Risolusi.`
+        `Terima kasih ya kak, Pesanan Risolusi berhasil disimpan.\n\nTotal: ${rupiah(total)}\n\nSilakan tunggu konfirmasi dari admin Risolusi 🧡.`
       );
 
     } catch (error) {
       alert(
-        `Pesanan belum berhasil disimpan.\n\nDetail: ${error.message}`
+        `Mohon maaf ya kak, Pesanan belum berhasil disimpan, kakak bisa refresh halaman ini.\n\nDetail: ${error.message}`
       );
     } finally {
       setLoading(false);
@@ -318,7 +331,7 @@ export default function App() {
 
       <section className="hero">
         <div className="hero-tag">HOMEMADE WITH LOVE</div>
-        <h1>Teman nyemil sehat untuk setiap momen.</h1>
+        <h1>Teman Nyemil Sehat Untuk Setiap Momen</h1>
         <p>
           Nikmati risoles premium dari Risolusi. Dibuat dengan bahan berkualitas, Halal, praktis disajikan serta cocok untuk stok di rumah maupun acara spesial.
         </p>
