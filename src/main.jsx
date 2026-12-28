@@ -266,10 +266,67 @@ export default function App() {
         button, input, textarea, select { font: inherit; }
         button { cursor: pointer; }
         .app { min-height: 100vh; }
-        .topbar { background: #fff; padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 12px #0000000d; }
-        .brand { color: #ed7624; font-size: 27px; font-weight: 900; letter-spacing: -1px; }
-        .brand small { display: block; font-size: 9px; letter-spacing: 3px; color: #806b5c; text-align: center; }
-        .cart-button { border: 0; border-radius: 30px; padding: 11px 17px; background: #ed7624; color: white; font-weight: bold; }
+
+        .topbar {
+          background: #fff;
+          padding: 12px 5%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          position: sticky;
+          top: 0;
+          z-index: 5;
+          box-shadow: 0 2px 12px #0000000d;
+        }
+
+        .brand {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          color: #ed7624;
+          font-size: 25px;
+          font-weight: 900;
+          letter-spacing: -1px;
+        }
+
+        .brand img {
+          width: 48px;
+          height: 48px;
+          object-fit: contain;
+          flex-shrink: 0;
+        }
+
+        .brand small {
+          display: block;
+          font-size: 8px;
+          letter-spacing: 2px;
+          color: #806b5c;
+          text-align: left;
+          margin-top: 3px;
+        }
+
+        .cart-area {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 5px;
+        }
+
+        .cart-button {
+          border: 0;
+          border-radius: 30px;
+          padding: 11px 17px;
+          background: #ed7624;
+          color: white;
+          font-weight: bold;
+        }
+
+        .halal-logo {
+          width: 34px;
+          height: 25px;
+          object-fit: contain;
+        }
+
         .hero { background: linear-gradient(120deg,#f47b26,#d95c19); color: white; padding: 52px 7%; }
         .hero h1 { font-size: clamp(30px,6vw,49px); margin: 0 0 12px; max-width: 650px; }
         .hero p { font-size: 16px; line-height: 1.7; max-width: 540px; margin: 0; color: #fff3e8; }
@@ -305,6 +362,7 @@ export default function App() {
         .total { display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; padding: 18px 0; }
         .submit { width: 100%; border: 0; background: #ed7624; color: white; border-radius: 10px; padding: 15px; font-weight: bold; }
         .toast { position: fixed; z-index: 20; bottom: 20px; left: 50%; transform: translateX(-50%); background: #39291f; color: white; padding: 12px 18px; border-radius: 25px; font-size: 13px; box-shadow: 0 4px 15px #0003; }
+
         @media(max-width:600px) {
           .hero { padding: 40px 6%; }
           .section { padding: 30px 5%; }
@@ -315,18 +373,56 @@ export default function App() {
           .price { font-size: 15px; }
           .variant button { font-size: 10px; }
           .add { font-size: 12px; padding: 10px 5px; }
+
+          .brand {
+            font-size: 21px;
+            gap: 7px;
+          }
+
+          .brand img {
+            width: 42px;
+            height: 42px;
+          }
+
+          .cart-button {
+            padding: 10px 12px;
+            font-size: 11px;
+          }
+
+          .halal-logo {
+            width: 31px;
+            height: 23px;
+          }
         }
       `}</style>
 
       <header className="topbar">
         <div className="brand">
-          RISOLUSI
-          <small>BITE • LOVE • REPEAT </small>
+          <img
+            src="https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_9550.png"
+            alt="Logo Risolusi"
+          />
+
+          <div>
+            RISOLUSI
+            <small>BITE • LOVE • REPEAT</small>
+          </div>
         </div>
 
-        <button className="cart-button" onClick={() => setShowCart(true)}>
-          🛒 Keranjang ({totalItems})
-        </button>
+        <div className="cart-area">
+          <button
+            className="cart-button"
+            onClick={() => setShowCart(true)}
+          >
+            🛒 Keranjang ({totalItems})
+          </button>
+
+          <img
+            className="halal-logo"
+            src="https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_1675.png"
+            alt="Logo Halal Indonesia"
+          />
+        </div>
       </header>
 
       <section className="hero">
