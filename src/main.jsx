@@ -95,13 +95,15 @@ export default function App() {
   const [cart, setCart] = useState([]);
   const [variant, setVariant] = useState({});
   const [showCart, setShowCart] = useState(false);
+
   const [customer, setCustomer] = useState({
     name: "",
     phone: "",
     address: "",
-    delivery: "Kurir",
+    delivery: "Grab",
     notes: ""
   });
+
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -192,35 +194,52 @@ export default function App() {
           apikey: SUPABASE_KEY,
           Authorization: `Bearer ${SUPABASE_KEY}`,
           "Content-Type": "application/json",
-          Prefer: "return=representation"
+          Prefer: "return=minimal"
         },
         body: JSON.stringify(order)
       });
 
-      const result = await response.json();
+      const responseText = await response.text();
 
-      if (!response.ok) {
-        throw new Error(result.message || "Pesanan gagal disimpan.");
+      let result = {};
+
+      if (responseText) {
+        try {
+          result = JSON.parse(responseText);
+        } catch {
+          result = { message: responseText };
+        }
       }
 
-      const orderNumber =
-        result?.[0]?.order_number || "Berhasil";
+      if (!response.ok) {
+        throw new Error(
+          result.message ||
+          result.error_description ||
+          responseText ||
+          `Gagal menyimpan pesanan. Kode: ${response.status}`
+        );
+      }
 
       setCart([]);
+
       setCustomer({
         name: "",
         phone: "",
         address: "",
-        delivery: "Kurir",
+        delivery: "Grab",
         notes: ""
       });
+
       setShowCart(false);
 
       alert(
-        `Terima kasih! Pesanan Risolusi berhasil dikirim.\nNomor pesanan: ${orderNumber}\nTotal: ${rupiah(total)}`
+        `Terima kasih! Pesanan Risolusi berhasil disimpan.\n\nTotal: ${rupiah(total)}\n\nSilakan tunggu konfirmasi dari admin Risolusi.`
       );
+
     } catch (error) {
-      alert(`Pesanan belum berhasil disimpan.\n${error.message}`);
+      alert(
+        `Pesanan belum berhasil disimpan.\n\nDetail: ${error.message}`
+      );
     } finally {
       setLoading(false);
     }
@@ -289,8 +308,9 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           RISOLUSI
-          <small>RISOLUSI • RASA • SOLUSI</small>
+          <small>BITE • LOVE • REPEAT </small>
         </div>
+
         <button className="cart-button" onClick={() => setShowCart(true)}>
           🛒 Keranjang ({totalItems})
         </button>
@@ -298,10 +318,9 @@ export default function App() {
 
       <section className="hero">
         <div className="hero-tag">HOMEMADE WITH LOVE</div>
-        <h1>Teman lezat untuk setiap momen.</h1>
+        <h1>Teman nyemil sehat untuk setiap momen.</h1>
         <p>
-          Nikmati risoles pilihan Risolusi. Dibuat dengan bahan berkualitas,
-          praktis disajikan, dan cocok untuk stok di rumah maupun acara spesial.
+          Nikmati risoles premium dari Risolusi. Dibuat dengan bahan berkualitas, Halal, praktis disajikan serta cocok untuk stok di rumah maupun acara spesial.
         </p>
       </section>
 
@@ -325,9 +344,11 @@ export default function App() {
                   alt={product.name}
                   loading="lazy"
                 />
+
                 <div className="product-info">
                   <h3>{product.name}</h3>
                   <div className="pcs">{product.pcs}</div>
+
                   <div className="description">
                     {product.description || "Risoles pilihan dari Risolusi."}
                   </div>
@@ -341,6 +362,7 @@ export default function App() {
                     >
                       Frozen
                     </button>
+
                     <button
                       className={selected === "fried" ? "active" : ""}
                       disabled={!product.fried}
@@ -354,7 +376,9 @@ export default function App() {
 
                   <div className="price">
                     {price ? rupiah(price) : "Tidak tersedia"}
-                    <span style={{ fontSize: 11, color: "#988779" }}> / Box</span>
+                    <span style={{ fontSize: 11, color: "#988779" }}>
+                      {" "}/ Box
+                    </span>
                   </div>
 
                   <button
@@ -376,7 +400,7 @@ export default function App() {
         <br />
         Terima kasih sudah memilih produk Risolusi.
         <br />
-        © 2026 Risolusi. All rights reserved.
+        © 2027 Risolusi. All rights reserved.
       </footer>
 
       {showCart && (
@@ -397,23 +421,37 @@ export default function App() {
                   <div className="cart-item" key={item.key}>
                     <div>
                       <strong>{item.name}</strong>
+
                       <div className="muted">
                         {item.variant} • {item.pcs}
                       </div>
-                      <div style={{ color: "#df681e", fontWeight: "bold", marginTop: 5 }}>
+
+                      <div
+                        style={{
+                          color: "#df681e",
+                          fontWeight: "bold",
+                          marginTop: 5
+                        }}
+                      >
                         {rupiah(item.price)}
                       </div>
+
                       <div className="qty">
                         <button onClick={() => changeQuantity(item.key, -1)}>
                           −
                         </button>
+
                         {item.quantity}
+
                         <button onClick={() => changeQuantity(item.key, 1)}>
                           +
                         </button>
                       </div>
                     </div>
-                    <strong>{rupiah(item.price * item.quantity)}</strong>
+
+                    <strong>
+                      {rupiah(item.price * item.quantity)}
+                    </strong>
                   </div>
                 ))}
 
@@ -423,6 +461,7 @@ export default function App() {
                 </div>
 
                 <h3>Data Pemesan</h3>
+
                 <form onSubmit={checkout}>
                   <div className="field">
                     <label>Nama lengkap</label>
@@ -462,14 +501,21 @@ export default function App() {
                   </div>
 
                   <div className="field">
-                    <label>Metode pengiriman</label>
+                    <label>Metode Pengiriman</label>
                     <select
                       value={customer.delivery}
                       onChange={(e) =>
-                        setCustomer({ ...customer, delivery: e.target.value })
+                        setCustomer({
+                          ...customer,
+                          delivery: e.target.value
+                        })
                       }
                     >
-                      <option value="Kurir">Kurir</option>
+                      <option value="Grab">Grab</option>
+                      <option value="Gojek">Gojek</option>
+                      <option value="Paxel">Paxel</option>
+                      <option value="Anteraja">Anteraja</option>
+                      <option value="Lalamove">Lalamove</option>
                       <option value="Ambil sendiri">Ambil sendiri</option>
                     </select>
                   </div>
@@ -490,9 +536,14 @@ export default function App() {
                     <span>{rupiah(total)}</span>
                   </div>
 
-                  <button className="submit" type="submit" disabled={loading}>
+                  <button
+                    className="submit"
+                    type="submit"
+                    disabled={loading}
+                  >
                     {loading ? "Mengirim Pesanan..." : "Kirim Pesanan"}
                   </button>
+
                   <p className="muted">
                     Pesanan akan dikirim ke sistem Risolusi untuk diproses.
                   </p>
@@ -507,4 +558,5 @@ export default function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")).render(<App/>);
+
+createRoot(document.getElementById("root")).render(<App />);
