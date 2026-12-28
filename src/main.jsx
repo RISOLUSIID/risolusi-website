@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createRoot } from "react-dom/client";
 
 const SUPABASE_URL = "https://aewlcswxborqvtmvfmom.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Q_ig7rTNy6WbUV5PYTcfUQ_KNkmvq-P";
@@ -506,3 +507,4 @@ export default function App() {
     </div>
   );
 }
+createRoot(document.getElementById("root")).re
