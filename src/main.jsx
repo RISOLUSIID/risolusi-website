@@ -911,7 +911,7 @@ export default function App() {
         <div className="hero-tag">HOMEMADE WITH LOVE</div>
         <h1>Teman Nyemil Sehat Untuk Setiap Momen</h1>
         <p>
-          Nikmati risoles premium dari Risolusi. Dibuat dengan bahan berkualitas, Halal, praktis disajikan serta cocok untuk stok di rumah maupun acara spesial.
+        Yuk, nikmati kelezatan risoles premium dari Risolusi! Dibuat dari bahan-bahan berkualitas, halal, dan praktis disajikan kapan saja. Cocok untuk camilan di rumah, teman santai, hingga melengkapi momen spesial bersama orang tersayang 🧡
         </p>
       </section>
 
