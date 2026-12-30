@@ -358,9 +358,8 @@ function AdminPage() {
     const message = [
       `Halo Kak ${order.customer_name || ""} 🧡`,
       "",
-      "Terima kasih sudah memesan di Risolusi.",
+      "Terima kasih sudah memesan Risolusi.",
       "Berikut rincian pesanan Kakak:",
-      `Nomor pesanan: ${order.order_number || order.id}`,
       "",
       "Detail pesanan:",
       itemLines,
@@ -375,7 +374,7 @@ function AdminPage() {
       `No. Rekening: ${BANK_ACCOUNT}`,
       `Atas Nama: ${BANK_HOLDER}`,
       "",
-      "Setelah transfer, mohon kirimkan bukti pembayaran melalui chat ini agar pesanan dapat segera kami proses.",
+      "Setelah transfer, mohon kirimkan bukti pembayaran melalui chat ini ya kak, agar pesanan dapat segera kami proses.",
       "",
       "Terima kasih telah memilih Risolusi. Bite • Love • Repeat 🧡"
     ].join("\n");
