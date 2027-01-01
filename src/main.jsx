@@ -13,14 +13,17 @@ const LOGO_RISOLUSI = "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/objec
 const LOGO_HALAL = "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_1675.png";
 const LOGO_CINTA_INDONESIA = "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_1676.png";
 
+// Fried hanya tersedia untuk Grab, Gojek, dan Ambil Sendiri.
+const FRIED_DELIVERY_METHODS = ["Grab", "Gojek", "Ambil sendiri"];
+
 const products = [
   {
     id: "RA", name: "Ragout Ayam", pcs: "6 PCS",
     description: "Risoles dengan isian ayam, sayuran, dan full susu. Perpaduan rasa manis, gurih, dan creamy.",
     frozen: 29000, fried: 34000,
     images: {
-      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/risolusi-3382.jpeg",
-      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/risolusi-3414.jpeg"
+      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Ragout%20Ayam%20isi%206%20Frozenn.webp",
+      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Ragout%20Ayam%20isi%206%20Fried.webp"
     }
   },
   {
@@ -28,8 +31,8 @@ const products = [
     description: "Komposisi rasa yang sama dengan ragout ayam, hanya ukuran lebih kecil. Lembut, gurih, dan creamy dalam setiap gigitan.",
     frozen: 37000, fried: 42000,
     images: {
-      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/risolusi-3370.jpeg",
-      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/risolusi-3424.jpeg"
+      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Ragout%20Mini%20Frozenn.webp",
+      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Ragout%20mini%20fried.webp"
     }
   },
   {
@@ -37,8 +40,8 @@ const products = [
     description: "Risoles dengan isian telur rebus, smoked beef dan mayonnaise yang creamy dan gurih, menghadirkan cita rasa lezat di setiap gigitan.",
     frozen: 34000, fried: 39000,
     images: {
-      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/risolusi-3360.jpeg",
-      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/risolusi-3402.jpeg"
+      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Smoked%20Beef%20Mayo%20Frozen.webp",
+      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Smoked%20beef%20mayo%20fried.webp"
     }
   },
   {
@@ -46,8 +49,8 @@ const products = [
     description: "Risoles dengan Isian ayam suwir pedas dengan racikan bumbu pilihan. Perpaduan rasa gurih dan pedas yang menggugah selera.",
     frozen: 30000, fried: 35000,
     images: {
-      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_8575.jpeg",
-      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_8647.jpeg"
+      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Ayam%20Suwir%20Pedas%20Frozen.webp",
+      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Ayam%20Suwir%20Pedas%20Fried.webp"
     }
   },
   {
@@ -55,7 +58,7 @@ const products = [
     description: "Risoles varian manis dengan isian keju mozarella, cheddar, dan choco crunchy dalam satu gigitan. Sensasi rasa manis dan creamy untuk pencinta camilan manis.",
     frozen: 42000, fried: null,
     images: {
-      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_8582.jpeg"
+      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/%20Double%20Choco%20Cheese%20Frozen.webp"
     }
   },
   {
@@ -63,8 +66,8 @@ const products = [
     description: "Kombinasi dua varian favorit dalam satu box: 3 pcs Smoked Beef Mayo dan 3 pcs Ragout Ayam.",
     frozen: 32000, fried: 37000,
     images: {
-      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/risolusi-3398.jpeg",
-      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/risolusi-3460.jpeg"
+      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Mix%20Ragout%20Mayo%20Frozen.webp",
+      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Mix%20Ragout%20Mayo%20Fried.webp"
     }
   },
   {
@@ -72,8 +75,8 @@ const products = [
     description: "Sosis solo dengan isian ayam berbumbu yang gurih dan kaya rasa. Camilan klasik yang cocok untuk segala suasana.",
     frozen: 37000, fried: 45000,
     images: {
-      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_8567.jpeg",
-      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/IMG_8669.jpeg"
+      frozen: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Sosis%20Solo%20Frozen.webp",
+      fried: "https://aewlcswxborqvtmvfmom.supabase.co/storage/v1/object/public/public-images/Sosis%20solo%20fried.webp"
     }
   }
 ];
@@ -720,6 +723,14 @@ export default function App() {
     0
   );
 
+  const hasFriedItems = cart.some(
+    (item) => item.variant === "Fried"
+  );
+
+  const friedDeliveryAllowed = FRIED_DELIVERY_METHODS.includes(
+    customer.delivery
+  );
+
   function addToCart(product) {
     const selected = variant[product.id] || "frozen";
     const price = selected === "fried" ? product.fried : product.frozen;
@@ -774,6 +785,15 @@ export default function App() {
 
     if (cart.length === 0) {
       alert("Keranjang belanja masih kosong.");
+      return;
+    }
+
+    // Cegah checkout Fried menggunakan metode di luar Grab,
+    // Gojek, dan Ambil Sendiri.
+    if (hasFriedItems && !friedDeliveryAllowed) {
+      alert(
+        "Mohon maaf ya kak, produk Fried hanya tersedia untuk Grab, Gojek, dan Ambil Sendiri.\n\nSilakan pilih salah satu metode tersebut atau ubah produk Fried menjadi Frozen."
+      );
       return;
     }
 
@@ -890,6 +910,7 @@ export default function App() {
         .variant{display:flex;gap:7px;margin:14px 0}
         .variant button{flex:1;border:1px solid #e8d9c9;background:#fffaf5;color:#765b48;border-radius:8px;padding:9px 4px;font-size:12px}
         .variant button.active{background:#fff0e2;border-color:#ed7624;color:#d65d16;font-weight:bold}
+        .variant button:disabled{opacity:.4;cursor:not-allowed}
         .price{color:#df681e;font-weight:800;font-size:18px;margin:12px 0}
         .add{width:100%;border:0;border-radius:9px;padding:12px;background:#ed7624;color:white;font-weight:bold}
         .add:disabled{opacity:.4;cursor:not-allowed}
@@ -907,7 +928,10 @@ export default function App() {
         .field textarea{min-height:75px;resize:vertical}
         .total{display:flex;justify-content:space-between;font-weight:bold;font-size:18px;padding:18px 0}
         .submit{width:100%;border:0;background:#ed7624;color:white;border-radius:10px;padding:15px;font-weight:bold}
+        .submit:disabled{opacity:.6;cursor:not-allowed}
         .toast{position:fixed;z-index:20;bottom:20px;left:50%;transform:translateX(-50%);background:#39291f;color:white;padding:12px 18px;border-radius:25px;font-size:13px;box-shadow:0 4px 15px #0003}
+        .fried-note{background:#fff1e5;border:1px solid #f3c9a8;color:#8c451d;padding:11px 12px;border-radius:9px;font-size:12px;line-height:1.6;margin:12px 0}
+        .fried-warning{background:#fff0ed;border:1px solid #e9b4a9;color:#a33c2c;padding:11px 12px;border-radius:9px;font-size:12px;line-height:1.6;margin:12px 0}
         @media(max-width:600px){
           .hero{padding:40px 6%}
           .section{padding:30px 5%}
@@ -1154,6 +1178,22 @@ export default function App() {
                       <option value="Ambil sendiri">Ambil sendiri</option>
                     </select>
                   </div>
+
+                  <div className="fried-note">
+                    <strong>Informasi varian Fried:</strong><br />
+                    Produk Fried hanya tersedia untuk pengiriman Grab, Gojek,
+                    dan Ambil Sendiri. Untuk Paxel, Anteraja, dan Lalamove,
+                    silakan pilih varian Frozen.
+                  </div>
+
+                  {hasFriedItems && !friedDeliveryAllowed && (
+                    <div className="fried-warning">
+                      <strong>Metode pengiriman belum sesuai.</strong><br />
+                      Keranjang kamu masih berisi produk Fried. Silakan pilih
+                      Grab, Gojek, atau Ambil Sendiri, atau ubah produk Fried
+                      menjadi Frozen sebelum melanjutkan checkout.
+                    </div>
+                  )}
 
                   <div className="field">
                     <label>Catatan pesanan (opsional)</label>
